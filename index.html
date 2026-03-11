@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#d97706" />
+  <title>Cookie Rater</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="app-header">
+      <h1>Cookie Rater</h1>
+      <span class="subtitle">Boston Bakery Edition</span>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav id="tab-bar">
+      <button class="tab active" data-tab="map">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span>Map</span>
+      </button>
+      <button class="tab" data-tab="rate">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12a2 2 0 0 0 4 0 2 2 0 0 0 4 0c0-2-2-4-4-5-2 1-4 3-4 5z"/>
+        </svg>
+        <span>Rate</span>
+      </button>
+      <button class="tab" data-tab="history">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span>History</span>
+      </button>
+    </nav>
+
+    <!-- Map View -->
+    <section id="view-map" class="view active">
+      <div id="map"></div>
+    </section>
+
+    <!-- Rate View -->
+    <section id="view-rate" class="view">
+      <form id="rating-form">
+        <div class="form-group">
+          <label for="bakery-name">Bakery Name</label>
+          <input type="text" id="bakery-name" placeholder="e.g. Mike's Pastry" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cookie-name">Cookie Name</label>
+          <input type="text" id="cookie-name" placeholder="e.g. Chocolate Chip" required />
+        </div>
+
+        <div class="form-group">
+          <label>Rating</label>
+          <div id="star-rating" class="star-rating">
+            <button type="button" data-value="1" aria-label="1 cookie">&#127850;</button>
+            <button type="button" data-value="2" aria-label="2 cookies">&#127850;</button>
+            <button type="button" data-value="3" aria-label="3 cookies">&#127850;</button>
+            <button type="button" data-value="4" aria-label="4 cookies">&#127850;</button>
+            <button type="button" data-value="5" aria-label="5 cookies">&#127850;</button>
+          </div>
+          <input type="hidden" id="rating-value" value="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="photo-input">Photo</label>
+          <div id="photo-area">
+            <button type="button" id="photo-btn" class="photo-btn">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="15" rx="2"/>
+                <circle cx="12" cy="13" r="4"/>
+                <path d="M8 5l1-2h6l1 2"/>
+              </svg>
+              <span>Tap to take a photo</span>
+            </button>
+            <img id="photo-preview" class="photo-preview hidden" alt="Cookie photo" />
+            <input type="file" id="photo-input" accept="image/*" capture="environment" hidden />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="3" placeholder="Crispy edges, gooey center..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="location-select">Location on Map</label>
+          <select id="location-select">
+            <option value="">Pick a bakery or add custom...</option>
+          </select>
+          <div id="custom-location" class="hidden">
+            <input type="text" id="custom-address" placeholder="Address or cross street" />
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Save Rating</button>
+      </form>
+    </section>
+
+    <!-- History View -->
+    <section id="view-history" class="view">
+      <div id="history-empty" class="empty-state">
+        <p>No ratings yet!</p>
+        <p>Head to the <strong>Rate</strong> tab to rate your first cookie.</p>
+      </div>
+      <div id="history-list"></div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
